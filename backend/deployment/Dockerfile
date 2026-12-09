@@ -5,8 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-COPY tsconfig.json ./
-COPY src ./src
+COPY . .
 RUN npm run build && npm prune --omit=dev && npm cache clean --force
 
 ENV NODE_ENV=production
